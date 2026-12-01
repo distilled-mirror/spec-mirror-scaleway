@@ -173,6 +173,10 @@
               "type": "string"
             }
           },
+          "routing_type": {
+            "description": "Routing method from resources in the VPC to the gateway.",
+            "$ref": "#/components/schemas/scaleway.vpc_gw.v2.Gateway.RoutingType"
+          },
           "zone": {
             "type": "string",
             "description": "Zone of the gateway."
@@ -199,8 +203,18 @@
           "smtp_enabled",
           "is_legacy",
           "bastion_allowed_ips",
+          "routing_type",
           "zone"
         ]
+      },
+      "scaleway.vpc_gw.v2.Gateway.RoutingType": {
+        "type": "string",
+        "enum": [
+          "unknown_routing_type",
+          "local",
+          "vpc"
+        ],
+        "default": "unknown_routing_type"
       },
       "scaleway.vpc_gw.v2.Gateway.Status": {
         "type": "string",
@@ -1507,6 +1521,10 @@
                     ],
                     "description": "Port of the SSH bastion.",
                     "format": "uint32"
+                  },
+                  "routing_type": {
+                    "description": "Routing method from resources in the VPC to the gateway.",
+                    "$ref": "#/components/schemas/scaleway.vpc_gw.v2.Gateway.RoutingType"
                   }
                 },
                 "x-properties-order": [
@@ -1517,7 +1535,8 @@
                   "ip_id",
                   "enable_smtp",
                   "enable_bastion",
-                  "bastion_port"
+                  "bastion_port",
+                  "routing_type"
                 ]
               }
             }

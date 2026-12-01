@@ -1547,6 +1547,10 @@
           "runtime_info": {
             "description": "Runtime information of this server, only available only when it is running.",
             "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.RuntimeInfo"
+          },
+          "maintenance_info": {
+            "description": "Maintenance information of this server, only available when there is a planned maintenance on this server.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.MaintenanceInfo"
           }
         },
         "x-properties-order": [
@@ -1570,7 +1574,8 @@
           "windows_rdp_password",
           "public_network_interface",
           "zone",
-          "runtime_info"
+          "runtime_info",
+          "maintenance_info"
         ]
       },
       "scaleway.instance.v2alpha1.Server.Architecture": {
@@ -1664,6 +1669,27 @@
           }
         },
         "default": "unknown_status"
+      },
+      "scaleway.instance.v2alpha1.Server.MaintenanceInfo": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "planned_start_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "(RFC 3339 format)",
+            "format": "date-time",
+            "example": "2022-03-22T12:34:56.123456Z"
+          }
+        },
+        "x-properties-order": [
+          "description",
+          "planned_start_at"
+        ]
       },
       "scaleway.instance.v2alpha1.Server.PrivateNetworkInterface": {
         "type": "object",
@@ -5627,6 +5653,7 @@
           {
             "in": "path",
             "name": "server_id",
+            "description": "ID of the server.",
             "required": true,
             "schema": {
               "type": "string"
@@ -5635,6 +5662,7 @@
           {
             "in": "query",
             "name": "page_token",
+            "description": "Token for pagination.",
             "schema": {
               "type": "string"
             }
@@ -5642,6 +5670,7 @@
           {
             "in": "query",
             "name": "page_size",
+            "description": "Number of server types to return per page.",
             "schema": {
               "type": "integer",
               "format": "uint32"

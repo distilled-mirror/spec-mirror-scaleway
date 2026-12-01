@@ -85,7 +85,7 @@
     "output": "annotations_v1.json",
     "title": "Annotations API",
     "openapi": "3.1.0",
-    "paths": 10
+    "paths": 7
   },
   {
     "proto": "scaleway.apple_silicon.v1alpha1.PrivateNetworkApi",

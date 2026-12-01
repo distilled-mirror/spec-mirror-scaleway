@@ -67,7 +67,8 @@
           "instance_local_ssd_storage",
           "file_storage",
           "serverless_sql_database",
-          "cockpit"
+          "cockpit",
+          "support_plan"
         ],
         "x-enum-descriptions": {
           "values": {
@@ -96,7 +97,8 @@
             "instance_local_ssd_storage": "Include the Instance Local SSD Storage information in the response.",
             "file_storage": "The properties of File Storage products.",
             "serverless_sql_database": "Include the Serverless SQL Database information in the response.",
-            "cockpit": "The properties of Cockpit products."
+            "cockpit": "The properties of Cockpit products.",
+            "support_plan": "The properties of Support Plan products."
           }
         },
         "default": "unknown_product_type"
@@ -367,7 +369,7 @@
             "$ref": "#/components/schemas/scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.Hardware"
           },
           "dedibox": {
-            "description": "The properties of Dedibox products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Dedibox products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -379,7 +381,7 @@
             ]
           },
           "elastic_metal": {
-            "description": "The properties of Elastic Metal products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Elastic Metal products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -391,7 +393,7 @@
             ]
           },
           "apple_silicon": {
-            "description": "The properties of Apple Silicon products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Apple Silicon products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -403,7 +405,7 @@
             ]
           },
           "instance": {
-            "description": "The properties of Instance products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Instance products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -415,7 +417,7 @@
             ]
           },
           "block_storage": {
-            "description": "The properties of Block Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Block Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -427,7 +429,7 @@
             ]
           },
           "object_storage": {
-            "description": "The properties of Object Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Object Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -439,7 +441,7 @@
             ]
           },
           "managed_inference": {
-            "description": "The properties of Managed Inference products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Managed Inference products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -451,7 +453,7 @@
             ]
           },
           "generative_apis": {
-            "description": "The properties of Generative APIs products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Generative APIs products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -463,7 +465,7 @@
             ]
           },
           "load_balancer": {
-            "description": "The properties of Load Balancer products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Load Balancer products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -475,7 +477,7 @@
             ]
           },
           "secret_manager": {
-            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -487,7 +489,7 @@
             ]
           },
           "managed_redis_database": {
-            "description": "The properties of Managed Redis Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Managed Redis Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -499,7 +501,7 @@
             ]
           },
           "key_manager": {
-            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -511,7 +513,7 @@
             ]
           },
           "kubernetes": {
-            "description": "The properties of Kubernetes products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Kubernetes products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -523,7 +525,7 @@
             ]
           },
           "managed_relational_database": {
-            "description": "The properties of Managed Relational Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Managed Relational Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -535,7 +537,7 @@
             ]
           },
           "serverless_functions": {
-            "description": "The properties of Serverless Functions products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Serverless Functions products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -547,7 +549,7 @@
             ]
           },
           "serverless_containers": {
-            "description": "The properties of Serverless Containers products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Serverless Containers products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -559,7 +561,7 @@
             ]
           },
           "managed_mongodb": {
-            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "Precisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -571,7 +573,7 @@
             ]
           },
           "serverless_jobs": {
-            "description": "The properties of Serverless Jobs products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Serverless Jobs products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -583,7 +585,7 @@
             ]
           },
           "serverless_sql_database": {
-            "description": "The properties of Serverless SQL Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Serverless SQL Database products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -595,7 +597,7 @@
             ]
           },
           "apache_kafka": {
-            "description": "The properties of Apache Kafka products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Apache Kafka products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -607,7 +609,7 @@
             ]
           },
           "open_search": {
-            "description": "The properties of OpenSearch DB products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of OpenSearch DB products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -619,7 +621,7 @@
             ]
           },
           "instance_local_ssd_snapshot": {
-            "description": "The properties of Instance Local SSD Snapshot products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Instance Local SSD Snapshot products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -631,7 +633,7 @@
             ]
           },
           "instance_local_ssd_storage": {
-            "description": "The properties of Instance Local SSD Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Instance Local SSD Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -643,7 +645,7 @@
             ]
           },
           "file_storage": {
-            "description": "The properties of File Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of File Storage products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
@@ -655,11 +657,23 @@
             ]
           },
           "cockpit": {
-            "description": "The properties of Cockpit products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit can be set.",
+            "description": "The properties of Cockpit products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
             "x-one-of": "properties",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.Cockpit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "support_plan": {
+            "description": "The properties of Support Plan products.\nPrecisely one of dedibox, elastic_metal, apple_silicon, instance, block_storage, object_storage, managed_inference, generative_apis, load_balancer, secret_manager, managed_redis_database, key_manager, kubernetes, managed_relational_database, serverless_functions, serverless_containers, managed_mongodb, serverless_jobs, serverless_sql_database, apache_kafka, open_search, instance_local_ssd_snapshot, instance_local_ssd_storage, file_storage, cockpit, support_plan can be set.",
+            "x-one-of": "properties",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.SupportPlan"
               },
               {
                 "type": "null"
@@ -693,7 +707,8 @@
           "instance_local_ssd_snapshot",
           "instance_local_ssd_storage",
           "file_storage",
-          "cockpit"
+          "cockpit",
+          "support_plan"
         ]
       },
       "scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.ApacheKafka": {
@@ -2089,6 +2104,9 @@
         ]
       },
       "scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.ServerlessSqlDatabase": {
+        "type": "object"
+      },
+      "scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Properties.SupportPlan": {
         "type": "object"
       },
       "scaleway.product_catalog.v2alpha1.PublicCatalogProduct.Status": {

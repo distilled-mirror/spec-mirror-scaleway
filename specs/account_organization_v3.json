@@ -682,7 +682,8 @@
           "locked_by_reseller",
           "validate_phone",
           "e_invoicing_info_missing",
-          "e_invoicing_info_invalid"
+          "e_invoicing_info_invalid",
+          "compliance_issue"
         ],
         "x-enum-descriptions": {
           "values": {
@@ -712,7 +713,8 @@
             "locked_by_reseller": "Locked by reseller",
             "validate_phone": "Validate phone number",
             "e_invoicing_info_missing": "E-invoicing information missing",
-            "e_invoicing_info_invalid": "E-invoicing information invalid"
+            "e_invoicing_info_invalid": "E-invoicing information invalid",
+            "compliance_issue": "Compliance issue"
           }
         },
         "default": "unknown_reason"

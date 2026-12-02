@@ -28,8 +28,8 @@
       "description": "The data exporter endpoints allow you to manage and send your Scaleway product's metrics and logs as data exports, to external destinations.\n"
     },
     {
-      "name": "Products",
-      "description": "The products endpoints provide information about all Scaleway products that send metrics and/or logs to Cockpit.\n"
+      "name": "Metrics",
+      "description": "The metrics endpoints provide information about the metrics available in Cockpit.\n"
     }
   ],
   "components": {
@@ -894,12 +894,14 @@
         "properties": {
           "products_list": {
             "type": "array",
+            "description": "List of Scaleway products that send metrics and/or logs to Cockpit.",
             "items": {
               "$ref": "#/components/schemas/scaleway.cockpit.v1.Product"
             }
           },
           "total_count": {
             "type": "integer",
+            "description": "Total count of products matching the request.",
             "format": "uint64"
           }
         },
@@ -976,16 +978,27 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the product."
           },
           "display_name": {
-            "type": "string"
+            "type": "string",
+            "description": "Display name of the product."
           },
           "family_name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the family the product belongs to."
           },
           "resource_types": {
             "type": "array",
+            "description": "List of resource types of the product in Mimir/Loki.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "available_metrics": {
+            "type": "array",
+            "description": "List of available_metrics for this product.",
             "items": {
               "type": "string"
             }
@@ -995,7 +1008,8 @@
           "name",
           "display_name",
           "family_name",
-          "resource_types"
+          "resource_types",
+          "available_metrics"
         ]
       },
       "scaleway.cockpit.v1.RulesCount": {
@@ -3291,11 +3305,11 @@
     "/cockpit/v1/regions/{region}/products": {
       "get": {
         "tags": [
-          "Products"
+          "Metrics"
         ],
         "operationId": "ListProducts",
         "summary": "List Scaleway products",
-        "description": "List all Scaleway products that send metrics and/or logs to Cockpit.\nNote that all of those products send at least metrics, but only a subset send logs to Cockpit.\nFor more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.",
+        "description": "List all Scaleway products that send metrics and/or logs to Cockpit.\nNote that all of those products send at least metrics, but only a subset send logs to Cockpit.\nThe response also returns the list of metric names available for each product.\nFor more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.",
         "parameters": [
           {
             "in": "path",

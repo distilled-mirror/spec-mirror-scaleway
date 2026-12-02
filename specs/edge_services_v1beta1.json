@@ -343,7 +343,7 @@
           },
           "wildcard_domain": {
             "type": "boolean",
-            "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)."
+            "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above."
           }
         },
         "x-properties-order": [
@@ -2667,7 +2667,7 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)."
+                    "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above."
                   }
                 },
                 "x-properties-order": [
@@ -3649,7 +3649,7 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work)."
+                    "description": "Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above."
                   }
                 },
                 "x-properties-order": [

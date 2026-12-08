@@ -1026,7 +1026,8 @@
           "vision",
           "audio_transcription",
           "code",
-          "ocr"
+          "ocr",
+          "decision"
         ],
         "default": "unknown_task"
       },

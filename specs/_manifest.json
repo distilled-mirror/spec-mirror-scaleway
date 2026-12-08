@@ -129,7 +129,7 @@
     "output": "autoscaling_v1alpha2.json",
     "title": "Autoscaling Groups API",
     "openapi": "3.1.0",
-    "paths": 6
+    "paths": 5
   },
   {
     "proto": "scaleway.baremetal.v1.PrivateNetworkApi",
@@ -259,7 +259,7 @@
     "api": "Api",
     "url": "https://www.scaleway.com/en/developers/api/data-orchestrator/v1alpha2/schema.yml",
     "output": "data_orchestrator_v1alpha2.json",
-    "title": "Managed DATA ORCHESTRATOR API",
+    "title": "Data Orchestrator API",
     "openapi": "3.1.0",
     "paths": 9
   },
@@ -459,7 +459,7 @@
     "output": "instance_v2alpha1.json",
     "title": "Instance API",
     "openapi": "3.1.0",
-    "paths": 38
+    "paths": 41
   },
   {
     "proto": "scaleway.instance.v2alpha1.VolumeApi",
@@ -733,17 +733,6 @@
     "url": "https://www.scaleway.com/en/developers/api/registry/v1/schema.yml",
     "output": "registry_v1.json",
     "title": "Container Registry API",
-    "openapi": "3.1.0",
-    "paths": 6
-  },
-  {
-    "proto": "scaleway.reseller.v1.Api",
-    "product": "reseller",
-    "version": "v1",
-    "api": "Api",
-    "url": "https://www.scaleway.com/en/developers/api/reseller/v1/schema.yml",
-    "output": "reseller_v1.json",
-    "title": "Reseller API",
     "openapi": "3.1.0",
     "paths": 6
   },

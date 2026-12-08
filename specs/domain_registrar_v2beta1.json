@@ -128,6 +128,16 @@
             "type": "string",
             "description": "The unique identifier of the contact."
           },
+          "organization_id": {
+            "type": "string",
+            "description": "The organization ID associated with the contact. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d"
+          },
+          "project_id": {
+            "type": "string",
+            "description": "The project ID associated with the contact. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d"
+          },
           "legal_form": {
             "description": "Legal form of the contact (individual, corporate, association, other).",
             "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact.LegalForm"
@@ -243,6 +253,8 @@
         },
         "x-properties-order": [
           "id",
+          "organization_id",
+          "project_id",
           "legal_form",
           "firstname",
           "lastname",

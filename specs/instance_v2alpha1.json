@@ -42,6 +42,10 @@
     {
       "name": "Templates",
       "description": "Templates are blueprints for creating Instances with predefined configurations.\nA template includes specifications such as Instance type, attached volumes, security groups, placement groups, private networks, and public IP settings.\nUsing templates allows you to standardize and automate Instance deployment across your infrastructure.\n"
+    },
+    {
+      "name": "Dedicated Pools",
+      "description": "A Dedicated Pool is a set of physical compute hosts dedicated exclusively to your organization.\nInstances can be attached to a Dedicated Pool to run on isolated hardware that is not shared with other customers.\n\nDedicated Pools are available on request only. To get access to this feature, contact our Sales team.\n"
     }
   ],
   "components": {
@@ -326,6 +330,282 @@
           "base_snapshot_id",
           "image_label",
           "perf_iops"
+        ]
+      },
+      "scaleway.instance.v2alpha1.DedicatedPool": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the Dedicated Pool."
+          },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the Dedicated Pool.",
+            "pattern": "^srn://instance\\.[^/]+/zones/[^/]+/dedicated-pools/[^/]+$"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Organization ID the Dedicated Pool belongs to."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the Dedicated Pool."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags associated with the Dedicated Pool.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "physical_hosts": {
+            "type": "array",
+            "description": "Physical hosts associated with the Dedicated Pool.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.DedicatedPool.PhysicalHost"
+            }
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Creation timestamp of the Dedicated Pool. (RFC 3339 format)",
+            "format": "date-time",
+            "example": "2022-03-22T12:34:56.123456Z"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last update timestamp of the Dedicated Pool. (RFC 3339 format)",
+            "format": "date-time",
+            "example": "2022-03-22T12:34:56.123456Z"
+          },
+          "zone": {
+            "type": "string",
+            "description": "Zone of the Dedicated Pool."
+          }
+        },
+        "x-properties-order": [
+          "id",
+          "srn",
+          "organization_id",
+          "name",
+          "tags",
+          "physical_hosts",
+          "created_at",
+          "updated_at",
+          "zone"
+        ]
+      },
+      "scaleway.instance.v2alpha1.DedicatedPool.PhysicalHost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique identifier of this physical host."
+          }
+        },
+        "x-properties-order": [
+          "id"
+        ]
+      },
+      "scaleway.instance.v2alpha1.DedicatedPoolServerType": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the server type."
+          },
+          "vcpu_count": {
+            "type": "integer",
+            "description": "Number of vCPUs.",
+            "format": "uint32"
+          },
+          "gpu_count": {
+            "type": "integer",
+            "description": "Number of GPUs.",
+            "format": "uint32"
+          },
+          "memory": {
+            "type": "integer",
+            "description": "Amount of memory. (in bytes)",
+            "format": "uint64"
+          },
+          "architecture": {
+            "description": "Architecture of the server type.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ServerType.Architecture"
+          },
+          "availability": {
+            "description": "Availability status of the server type.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ServerType.Availability"
+          },
+          "limits": {
+            "description": "Limits for the server type.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ServerType.Limits"
+          },
+          "gpu_info": {
+            "description": "GPU information for the server type.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ServerType.GpuInfo"
+          },
+          "end_of_service": {
+            "type": "boolean",
+            "description": "Whether the server type has reached end of service."
+          },
+          "slots_available": {
+            "type": "integer",
+            "description": "Number of additional Instances of this type that can currently be started in this Dedicated Pool.",
+            "format": "uint32"
+          },
+          "sku": {
+            "type": "string",
+            "description": "The billing SKU for this server type."
+          }
+        },
+        "x-properties-order": [
+          "name",
+          "vcpu_count",
+          "gpu_count",
+          "memory",
+          "architecture",
+          "availability",
+          "limits",
+          "gpu_info",
+          "end_of_service",
+          "slots_available",
+          "sku"
+        ]
+      },
+      "scaleway.instance.v2alpha1.DedicatedPoolSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the Dedicated Pool."
+          },
+          "srn": {
+            "type": "string",
+            "description": "SRN of the Dedicated Pool.",
+            "pattern": "^srn://instance\\.[^/]+/zones/[^/]+/dedicated-pools/[^/]+$"
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Organization ID the Dedicated Pool belongs to."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the Dedicated Pool."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Tags associated with the Dedicated Pool.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Creation timestamp of the Dedicated Pool. (RFC 3339 format)",
+            "format": "date-time",
+            "example": "2022-03-22T12:34:56.123456Z"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last update timestamp of the Dedicated Pool. (RFC 3339 format)",
+            "format": "date-time",
+            "example": "2022-03-22T12:34:56.123456Z"
+          },
+          "zone": {
+            "type": "string",
+            "description": "Zone of the Dedicated Pool."
+          }
+        },
+        "x-properties-order": [
+          "id",
+          "srn",
+          "organization_id",
+          "name",
+          "tags",
+          "created_at",
+          "updated_at",
+          "zone"
+        ]
+      },
+      "scaleway.instance.v2alpha1.ListDedicatedPoolServerTypesResponse": {
+        "type": "object",
+        "properties": {
+          "server_types": {
+            "type": "array",
+            "description": "List of Instance types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.DedicatedPoolServerType"
+            }
+          },
+          "next_page_token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Token for the next page."
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "Total number of Instance types.",
+            "format": "uint64"
+          }
+        },
+        "x-properties-order": [
+          "server_types",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.instance.v2alpha1.ListDedicatedPoolsRequest.OrderBy": {
+        "type": "string",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc"
+        ],
+        "default": "created_at_desc"
+      },
+      "scaleway.instance.v2alpha1.ListDedicatedPoolsResponse": {
+        "type": "object",
+        "properties": {
+          "dedicated_pools": {
+            "type": "array",
+            "description": "List of Dedicated Pools.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.DedicatedPoolSummary"
+            }
+          },
+          "next_page_token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Token for the next page."
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "Total number of Dedicated Pools.",
+            "format": "uint64"
+          }
+        },
+        "x-properties-order": [
+          "dedicated_pools",
+          "next_page_token",
+          "total_count"
         ]
       },
       "scaleway.instance.v2alpha1.ListPlacementGroupsRequest.OrderBy": {
@@ -681,7 +961,7 @@
             "description": "Placement group name."
           },
           "policy_type": {
-            "description": "Type of the placement group.\nThe type determines how servers within the Placement Group (members) will be allocated, by constraining their location.\n\nWith `low_latency`, the members are allocated as close to each other as possible.\n\nWith `max_availability` or `max_availability_enforced`, the members are spread across different physical hosts to maximize availability.\nThe difference between `max_availability` and `max_availability_enforced` is the behavior when the policy cannot be satisfied:\n\n- with `max_availability`, the member is allowed to start on a physical node that already holds another member;\n\n- with `max_availability_enforced`, the member will fail to start after a short amount of time.",
+            "description": "Type of the placement group.\nThe type determines how servers within the Placement Group (members) will be allocated, by constraining their location.\n\nWith `low_latency`, the members are allocated as close to each other as possible.\n\nWith `max_availability`, the members are spread across different physical hosts to maximize availability.",
             "$ref": "#/components/schemas/scaleway.instance.v2alpha1.PlacementGroup.PolicyType"
           },
           "tags": {
@@ -731,15 +1011,13 @@
         "enum": [
           "unknown_policy_type",
           "low_latency",
-          "max_availability",
-          "max_availability_enforced"
+          "max_availability"
         ],
         "x-enum-descriptions": {
           "values": {
             "unknown_policy_type": "Unknown policy type",
             "low_latency": "Ensures that all servers in the placement group are located fairly closely to each other to minimize latency",
-            "max_availability": "Distributes servers across multiple physical hosts to maximize availability. This policy may be ignored if the constraints cannot be met.",
-            "max_availability_enforced": "Distributes servers across multiple physical hosts to maximize availability. Servers will refuse to start if the constraints cannot be met."
+            "max_availability": "Distributes servers across multiple physical hosts to maximize availability. This policy may be ignored if the constraints cannot be met."
           }
         },
         "default": "unknown_policy_type"
@@ -1470,6 +1748,13 @@
             ],
             "description": "ID of the placement group the server belongs to."
           },
+          "dedicated_pool_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID of the Dedicated Pool the server belongs to."
+          },
           "status": {
             "description": "Current status of the server.",
             "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.Status"
@@ -1561,6 +1846,7 @@
           "tags",
           "server_type",
           "placement_group_id",
+          "dedicated_pool_id",
           "status",
           "volumes",
           "filesystems",
@@ -2497,6 +2783,360 @@
     }
   },
   "paths": {
+    "/instance/v2alpha1/zones/{zone}/dedicated-pools": {
+      "get": {
+        "tags": [
+          "Dedicated Pools"
+        ],
+        "operationId": "ListDedicatedPools",
+        "summary": "List Dedicated Pools",
+        "description": "List Dedicated Pools for an organization.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone",
+            "description": "The zone you want to target",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "description": "Token for pagination.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "description": "Number of Dedicated Pools to return per page.",
+            "schema": {
+              "type": "integer",
+              "format": "uint32"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "description": "Order in which to return Dedicated Pools.",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListDedicatedPoolsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "description": "Organization ID to filter Dedicated Pools by.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListDedicatedPoolsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X GET \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools?organization_id=string\""
+          },
+          {
+            "lang": "HTTPie",
+            "source": "http GET \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  organization_id==string"
+          }
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}": {
+      "get": {
+        "tags": [
+          "Dedicated Pools"
+        ],
+        "operationId": "GetDedicatedPool",
+        "summary": "Get a Dedicated Pool",
+        "description": "Get detailed information about a Dedicated Pool.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone",
+            "description": "The zone you want to target",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "dedicated_pool_id",
+            "description": "ID of the Dedicated Pool to retrieve.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.DedicatedPool"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X GET \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}\""
+          },
+          {
+            "lang": "HTTPie",
+            "source": "http GET \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}\" \\\n  X-Auth-Token:$SCW_SECRET_KEY"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Dedicated Pools"
+        ],
+        "operationId": "UpdateDedicatedPool",
+        "summary": "Update a Dedicated Pool",
+        "description": "Update the name and tags of a Dedicated Pool.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone",
+            "description": "The zone you want to target",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "dedicated_pool_id",
+            "description": "ID of the Dedicated Pool to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.DedicatedPool"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "New name for the Dedicated Pool."
+                  },
+                  "tags": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "New tags for the Dedicated Pool."
+                  }
+                },
+                "x-properties-order": [
+                  "name",
+                  "tags"
+                ]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X PATCH \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}' \\\n  \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}\""
+          },
+          {
+            "lang": "HTTPie",
+            "source": "http PATCH \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}\" \\\n  X-Auth-Token:$SCW_SECRET_KEY"
+          }
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}/server-types": {
+      "get": {
+        "tags": [
+          "Dedicated Pools"
+        ],
+        "operationId": "ListDedicatedPoolServerTypes",
+        "summary": "List Instance types for a Dedicated Pool",
+        "description": "List Instance types available in a Dedicated Pool and their technical details.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "zone",
+            "description": "The zone you want to target",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "dedicated_pool_id",
+            "description": "ID of the Dedicated Pool to list Instance types for.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "description": "Token for pagination.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "description": "Number of Instance types to return per page.",
+            "schema": {
+              "type": "integer",
+              "format": "uint32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListDedicatedPoolServerTypesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl -X GET \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}/server-types\""
+          },
+          {
+            "lang": "HTTPie",
+            "source": "http GET \"https://api.scaleway.com/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}/server-types\" \\\n  X-Auth-Token:$SCW_SECRET_KEY"
+          }
+        ]
+      }
+    },
     "/instance/v2alpha1/zones/{zone}/placement-groups": {
       "get": {
         "tags": [
@@ -4717,6 +5357,17 @@
           },
           {
             "in": "query",
+            "name": "dedicated_pool_ids",
+            "description": "Filter servers associated with these Dedicated Pools.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "in": "query",
             "name": "private_network_ids",
             "description": "Private Network IDs to filter servers.",
             "schema": {
@@ -4843,6 +5494,13 @@
                     ],
                     "description": "ID of the placement group the server belongs to."
                   },
+                  "dedicated_pool_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "ID of the Dedicated Pool this server belongs to."
+                  },
                   "volumes": {
                     "type": "array",
                     "description": "Volumes to attach to the server.",
@@ -4868,6 +5526,7 @@
                   "tags",
                   "server_type",
                   "placement_group_id",
+                  "dedicated_pool_id",
                   "volumes",
                   "windows_rdp_ssh_key_id",
                   "public_network_interface"
@@ -5051,6 +5710,13 @@
                     ],
                     "description": "New placement group ID."
                   },
+                  "dedicated_pool_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "New Dedicated Pool ID."
+                  },
                   "rescue_mode": {
                     "type": [
                       "boolean",
@@ -5089,6 +5755,7 @@
                   "tags",
                   "server_type",
                   "placement_group_id",
+                  "dedicated_pool_id",
                   "rescue_mode",
                   "boot_volume_id",
                   "windows_rdp_ssh_key_id",
@@ -5179,7 +5846,7 @@
           {
             "in": "query",
             "name": "delete_all_volumes",
-            "description": "Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet.\nPrecisely one of delete_all_volumes, delete_volume_ids can be set.",
+            "description": "Whether to delete all volumes attached to the server.\nPrecisely one of delete_all_volumes, delete_volume_ids can be set.",
             "schema": {
               "type": "boolean",
               "x-one-of": "volumes"
@@ -5188,7 +5855,7 @@
           {
             "in": "query",
             "name": "delete_volume_ids",
-            "description": "List of volume IDs to delete. Deletion of SBS volumes is not supported yet.\nPrecisely one of delete_all_volumes, delete_volume_ids can be set.",
+            "description": "List of volume IDs to delete.\nPrecisely one of delete_all_volumes, delete_volume_ids can be set.",
             "schema": {
               "type": "array",
               "x-one-of": "volumes",

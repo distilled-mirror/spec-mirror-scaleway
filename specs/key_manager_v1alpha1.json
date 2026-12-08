@@ -196,6 +196,11 @@
             "description": "ID of the Project containing the key. (UUID format)",
             "example": "6170692e-7363-616c-6577-61792e636f6d"
           },
+          "organization_id": {
+            "type": "string",
+            "description": "ID of the Organization containing the key. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d"
+          },
           "name": {
             "type": "string",
             "description": "Name of the key."
@@ -292,6 +297,7 @@
           "id",
           "srn",
           "project_id",
+          "organization_id",
           "name",
           "usage",
           "state",

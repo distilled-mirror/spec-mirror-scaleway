@@ -29,6 +29,18 @@
           "ip"
         ]
       },
+      "scaleway.search.v1alpha1.IamSSHKeyInfo": {
+        "type": "object",
+        "properties": {
+          "fingerprint": {
+            "type": "string",
+            "description": "Fingerprint of the SSH key."
+          }
+        },
+        "x-properties-order": [
+          "fingerprint"
+        ]
+      },
       "scaleway.search.v1alpha1.ObsDatasourceInfo": {
         "type": "object",
         "properties": {
@@ -143,7 +155,7 @@
             "x-one-of": "locality"
           },
           "vpc_private_network_info": {
-            "description": "Additional information for a VPC Private Network.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for a VPC Private Network.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -155,7 +167,7 @@
             ]
           },
           "serverless_functions_function_info": {
-            "description": "Additional information for a Serverless Function.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for a Serverless Function.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -167,7 +179,7 @@
             ]
           },
           "serverless_containers_container_info": {
-            "description": "Additional information for a Serverless Container.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for a Serverless Container.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -179,7 +191,7 @@
             ]
           },
           "serverless_sqldb_backup_info": {
-            "description": "Additional information for a Serverless SQL database backup.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for a Serverless SQL database backup.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -191,7 +203,7 @@
             ]
           },
           "baremetal_server_info": {
-            "description": "Additional information for a Baremetal server.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for a Baremetal server.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -202,8 +214,20 @@
               }
             ]
           },
+          "iam_ssh_key_info": {
+            "description": "Additional information for an IAM SSH key.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "x-one-of": "info",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.search.v1alpha1.IamSSHKeyInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "obs_datasource_info": {
-            "description": "Additional information for an OBS datasource.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for an OBS datasource.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -215,7 +239,7 @@
             ]
           },
           "obs_exporter_info": {
-            "description": "Additional information for an OBS exporter.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Additional information for an OBS exporter.\nPrecisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -245,7 +269,7 @@
             "example": "2022-03-22T12:34:56.123456Z"
           },
           "wofl_definition_info": {
-            "description": "Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -257,7 +281,7 @@
             ]
           },
           "wofl_run_info": {
-            "description": "Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
+            "description": "Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set.",
             "x-one-of": "info",
             "oneOf": [
               {
@@ -283,6 +307,7 @@
           "serverless_containers_container_info",
           "serverless_sqldb_backup_info",
           "baremetal_server_info",
+          "iam_ssh_key_info",
           "obs_datasource_info",
           "obs_exporter_info",
           "created_at",
@@ -331,6 +356,7 @@
           "mnq_nats_account",
           "sbs_volume",
           "sbs_snapshot",
+          "iam_ssh_key",
           "serverless_job_definition",
           "serverless_sqldb_database",
           "serverless_sqldb_backup",
@@ -384,6 +410,7 @@
             "mnq_nats_account": "Messaging and Queuing NATS Account",
             "sbs_volume": "Block storage volume",
             "sbs_snapshot": "Block storage snapshot",
+            "iam_ssh_key": "IAM SSH key",
             "datalab": "Distributed Data Lab",
             "ifr_deployment": "Managed inference deployment",
             "ifr_model": "Managed inference model",

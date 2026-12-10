@@ -3004,7 +3004,8 @@
                   },
                   "name": {
                     "type": "string",
-                    "description": "Name of the data export."
+                    "description": "Name of the data export.",
+                    "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"
                   },
                   "description": {
                     "type": [
@@ -3203,7 +3204,8 @@
                       "string",
                       "null"
                     ],
-                    "description": "Updated name of the data export."
+                    "description": "Updated name of the data export.",
+                    "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"
                   },
                   "description": {
                     "type": [

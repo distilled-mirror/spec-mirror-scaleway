@@ -694,7 +694,8 @@
           "default",
           "custom",
           "interlink",
-          "s2s_vpn"
+          "s2s_vpn",
+          "pgwy_vpc"
         ],
         "default": "unknown_route_type"
       },

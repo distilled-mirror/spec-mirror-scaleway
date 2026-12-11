@@ -573,6 +573,13 @@
             ],
             "description": "Run iteration of the task (in loop or retry).",
             "format": "int32"
+          },
+          "input": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode."
           }
         },
         "x-properties-order": [
@@ -594,7 +601,8 @@
           "call_serverless_container_task_run_details",
           "object_storage_task_run_details",
           "generative_api_task_run_details",
-          "run_iteration"
+          "run_iteration",
+          "input"
         ]
       },
       "scaleway.data_orchestrator.v1alpha2.TriggerType": {
@@ -747,6 +755,10 @@
             "type": "string",
             "description": "Name of the workflow definition."
           },
+          "debug": {
+            "type": "boolean",
+            "description": "Defines whether the workflow run was started in debug mode."
+          },
           "workflow_version_id": {
             "type": "string",
             "description": "Unique identifier of the workflow version. (UUID format)",
@@ -854,6 +866,7 @@
           "id",
           "workflow_definition_id",
           "workflow_definition_name",
+          "debug",
           "workflow_version_id",
           "project_id",
           "trigger_type",
@@ -1519,10 +1532,15 @@
                         "type": "string"
                       }
                     }
+                  },
+                  "debug": {
+                    "type": "boolean",
+                    "description": "Defines whether to start the workflow run in debug mode, exposing the input of every task run."
                   }
                 },
                 "x-properties-order": [
-                  "environment_variables"
+                  "environment_variables",
+                  "debug"
                 ]
               }
             }
@@ -1536,11 +1554,11 @@
         "x-codeSamples": [
           {
             "lang": "cURL",
-            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}' \\\n  \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\""
+            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"debug\":false}' \\\n  \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\""
           },
           {
             "lang": "HTTPie",
-            "source": "http POST \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\" \\\n  X-Auth-Token:$SCW_SECRET_KEY"
+            "source": "http POST \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  debug:=false"
           }
         ]
       }

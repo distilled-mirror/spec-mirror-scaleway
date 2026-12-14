@@ -2432,6 +2432,166 @@
           "auth_code"
         ]
       },
+      "scaleway.domain.v2beta1.UpdateContactRequest": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "ID of the contact to update."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Email address of the contact."
+          },
+          "email_alt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Alternative email address of the contact."
+          },
+          "phone_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Phone number of the contact, normalized to +CC.NationalNumber format."
+          },
+          "fax_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Fax number of the contact, normalized to +CC.NationalNumber format."
+          },
+          "address_line_1": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First line of the contact's address."
+          },
+          "address_line_2": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Second line of the contact's address."
+          },
+          "zip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Postal code of the contact."
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "City of the contact."
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Country code of the contact (ISO 3166-1 alpha-2 format). Not updatable; returns an error if changed."
+          },
+          "vat_identification_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "VAT identification code of the contact."
+          },
+          "company_identification_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Company identification code of the contact (SIRET/SIREN for French contacts, any format for others)."
+          },
+          "lang": {
+            "description": "Preferred language of the contact.",
+            "$ref": "#/components/schemas/scaleway.std.LanguageCode"
+          },
+          "resale": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Indicates whether the contact's information can be resold."
+          },
+          "extension_fr": {
+            "description": "Additional information required for AFNIC-managed TLDs (.fr, .re, .pm, .yt, .wf, .tf).",
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact.ExtensionFR"
+          },
+          "extension_eu": {
+            "description": "Additional information required for .eu domains. Conditionally required.",
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact.ExtensionEU"
+          },
+          "extension_nl": {
+            "description": "Additional information required for .nl domains. Auto-populated for individuals.",
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact.ExtensionNL"
+          },
+          "extension_it": {
+            "description": "Additional information required for .it domains. Contains a PIN.",
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact.ExtensionIT"
+          },
+          "whois_opt_in": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Indicates whether the contact's information is published in the WHOIS database."
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "State or region of the contact."
+          },
+          "questions": {
+            "type": "array",
+            "deprecated": true,
+            "items": {
+              "$ref": "#/components/schemas/scaleway.domain.v2beta1.UpdateContactRequest.Question"
+            }
+          }
+        },
+        "required": [
+          "contact_id"
+        ],
+        "x-properties-order": [
+          "contact_id",
+          "email",
+          "email_alt",
+          "phone_number",
+          "fax_number",
+          "address_line_1",
+          "address_line_2",
+          "zip",
+          "city",
+          "country",
+          "vat_identification_code",
+          "company_identification_code",
+          "lang",
+          "resale",
+          "extension_fr",
+          "extension_eu",
+          "extension_nl",
+          "extension_it",
+          "whois_opt_in",
+          "state",
+          "questions"
+        ]
+      },
       "scaleway.domain.v2beta1.UpdateContactRequest.Question": {
         "type": "object",
         "properties": {
@@ -2515,15 +2675,27 @@
                       "string",
                       "null"
                     ],
-                    "description": "ID of the existing contact to use as the domain's owner.\nPrecisely one of owner_contact_id, owner_contact can be set.",
+                    "description": "ID of the existing contact to use as the domain's owner.\nPrecisely one of owner_contact_id, owner_contact, owner_contact_update can be set.",
                     "x-one-of": "owner_contact_type"
                   },
                   "owner_contact": {
-                    "description": "New contact to create and use as the domain's owner.\nPrecisely one of owner_contact_id, owner_contact can be set.",
+                    "description": "New contact to create and use as the domain's owner.\nPrecisely one of owner_contact_id, owner_contact, owner_contact_update can be set.",
                     "x-one-of": "owner_contact_type",
                     "oneOf": [
                       {
                         "$ref": "#/components/schemas/scaleway.domain.v2beta1.NewContact"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "owner_contact_update": {
+                    "description": "Existing owner contact to update during the purchase, without a separate UpdateContact call. Only the fields you set are changed; unset fields keep their current values. The update is applied as soon as the payment is confirmed, even if the domain registration later fails.\nPrecisely one of owner_contact_id, owner_contact, owner_contact_update can be set.",
+                    "x-one-of": "owner_contact_type",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.domain.v2beta1.UpdateContactRequest"
                       },
                       {
                         "type": "null"
@@ -2584,6 +2756,7 @@
                   "project_id",
                   "owner_contact_id",
                   "owner_contact",
+                  "owner_contact_update",
                   "administrative_contact_id",
                   "administrative_contact",
                   "technical_contact_id",

@@ -1471,7 +1471,8 @@
           "unknown_scope_type",
           "projects",
           "organization",
-          "account_root_user"
+          "account_root_user",
+          "folder"
         ],
         "x-enum-descriptions": {
           "values": {

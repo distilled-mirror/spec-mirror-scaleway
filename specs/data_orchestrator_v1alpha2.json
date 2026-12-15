@@ -579,7 +579,7 @@
               "string",
               "null"
             ],
-            "description": "JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode."
+            "description": "JSON representation of the resolved input of the task, only set when the workflow run was started in verbose mode."
           }
         },
         "x-properties-order": [
@@ -755,9 +755,9 @@
             "type": "string",
             "description": "Name of the workflow definition."
           },
-          "debug": {
+          "verbose": {
             "type": "boolean",
-            "description": "Defines whether the workflow run was started in debug mode."
+            "description": "Defines whether the workflow run was started in verbose mode."
           },
           "workflow_version_id": {
             "type": "string",
@@ -866,7 +866,7 @@
           "id",
           "workflow_definition_id",
           "workflow_definition_name",
-          "debug",
+          "verbose",
           "workflow_version_id",
           "project_id",
           "trigger_type",
@@ -1533,14 +1533,14 @@
                       }
                     }
                   },
-                  "debug": {
+                  "verbose": {
                     "type": "boolean",
-                    "description": "Defines whether to start the workflow run in debug mode, exposing the input of every task run."
+                    "description": "Defines whether to start the workflow run in verbose mode, exposing the input of every task run."
                   }
                 },
                 "x-properties-order": [
                   "environment_variables",
-                  "debug"
+                  "verbose"
                 ]
               }
             }
@@ -1554,11 +1554,11 @@
         "x-codeSamples": [
           {
             "lang": "cURL",
-            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"debug\":false}' \\\n  \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\""
+            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"verbose\":false}' \\\n  \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\""
           },
           {
             "lang": "HTTPie",
-            "source": "http POST \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  debug:=false"
+            "source": "http POST \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  verbose:=false"
           }
         ]
       }

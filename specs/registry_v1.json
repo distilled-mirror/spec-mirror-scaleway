@@ -488,7 +488,8 @@
             "name": "organization_id",
             "description": "Filter by Organization ID.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "deprecated": true
             }
           },
           {
@@ -885,7 +886,8 @@
             "name": "organization_id",
             "description": "Filter by Organization ID.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "deprecated": true
             }
           },
           {

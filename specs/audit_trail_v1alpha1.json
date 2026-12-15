@@ -143,7 +143,9 @@
           "unknown_action",
           "create",
           "update",
-          "delete"
+          "delete",
+          "attach",
+          "detach"
         ],
         "default": "unknown_action"
       },

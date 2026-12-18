@@ -50,6 +50,15 @@
             "type": "string",
             "description": "The version of the cluster."
           },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the cluster version.",
+            "pattern": "^srn://datalab\\.[^/]+/regions/[^/]+/cluster-versions/[^/]+$"
+          },
+          "region": {
+            "type": "string",
+            "description": "The region on which the cluster version is available."
+          },
           "end_of_life": {
             "type": [
               "string",
@@ -88,6 +97,8 @@
         },
         "x-properties-order": [
           "version",
+          "srn",
+          "region",
           "end_of_life",
           "created_at",
           "updated_at",
@@ -129,6 +140,11 @@
             "type": "string",
             "description": "The unique identifier of the cluster. (UUID format)",
             "example": "6170692e-7363-616c-6577-61792e636f6d"
+          },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the cluster.",
+            "pattern": "^srn://datalab\\.[^/]+/regions/[^/]+/datalabs/[^/]+$"
           },
           "project_id": {
             "type": "string",
@@ -218,6 +234,7 @@
         },
         "x-properties-order": [
           "id",
+          "srn",
           "project_id",
           "name",
           "description",
@@ -445,6 +462,15 @@
             "type": "string",
             "description": "The description of the node type."
           },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the node type.",
+            "pattern": "^srn://datalab\\.[^/]+/regions/[^/]+/node-types/[^/]+$"
+          },
+          "region": {
+            "type": "string",
+            "description": "The region of the node type."
+          },
           "vcpus": {
             "type": "integer",
             "description": "The number of vCPUs.",
@@ -503,6 +529,8 @@
           "stock_status",
           "name",
           "description",
+          "srn",
+          "region",
           "vcpus",
           "memory_gigabytes",
           "vram_gigabytes",
@@ -565,6 +593,15 @@
             "type": "string",
             "description": "The version of the notebook."
           },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the notebook version.",
+            "pattern": "^srn://datalab\\.[^/]+/regions/[^/]+/notebook-versions/[^/]+$"
+          },
+          "region": {
+            "type": "string",
+            "description": "The region on which the notebook version is available."
+          },
           "end_of_life": {
             "type": [
               "string",
@@ -603,6 +640,8 @@
         },
         "x-properties-order": [
           "version",
+          "srn",
+          "region",
           "end_of_life",
           "created_at",
           "updated_at",

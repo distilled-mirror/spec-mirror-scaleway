@@ -33,6 +33,11 @@
             "type": "string",
             "description": "ID of the project."
           },
+          "grafana_org_id": {
+            "type": "integer",
+            "description": "Grafana org id.",
+            "format": "int64"
+          },
           "srn": {
             "type": "string",
             "description": "The SRN of the grafana.",
@@ -42,6 +47,7 @@
         "x-properties-order": [
           "grafana_url",
           "project_id",
+          "grafana_org_id",
           "srn"
         ]
       },

@@ -579,7 +579,7 @@
           },
           "logo_url": {
             "type": "string",
-            "description": "Image URL of the partner's logo."
+            "description": "Image URL of the partner's logo (Light version)."
           },
           "portal_url": {
             "type": "string",
@@ -607,6 +607,10 @@
             "type": "boolean",
             "description": "Whether or not the partner supports L3 connectivity."
           },
+          "logo_dark_url": {
+            "type": "string",
+            "description": "Image URL of the partner's logo (Dark version)."
+          },
           "region": {
             "type": "string",
             "description": "Region of the partner."
@@ -622,6 +626,7 @@
           "created_at",
           "updated_at",
           "l3_connectivity",
+          "logo_dark_url",
           "region"
         ]
       },

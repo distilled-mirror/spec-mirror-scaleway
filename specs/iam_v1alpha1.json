@@ -2067,6 +2067,11 @@
       "scaleway.iam.v1alpha1.Scim": {
         "type": "object",
         "properties": {
+          "srn": {
+            "type": "string",
+            "description": "SRN of the SCIM configuration.",
+            "pattern": "^srn://iam\\.[^/]+/scim/[^/]+$"
+          },
           "id": {
             "type": "string",
             "description": "ID of the SCIM configuration."
@@ -2082,6 +2087,7 @@
           }
         },
         "x-properties-order": [
+          "srn",
           "id",
           "created_at"
         ]
@@ -2116,13 +2122,18 @@
             "description": "(RFC 3339 format)",
             "format": "date-time",
             "example": "2022-03-22T12:34:56.123456Z"
+          },
+          "srn": {
+            "type": "string",
+            "pattern": "^srn://iam\\.[^/]+/scim-tokens/[^/]+$"
           }
         },
         "x-properties-order": [
           "id",
           "scim_id",
           "created_at",
-          "expires_at"
+          "expires_at",
+          "srn"
         ]
       },
       "scaleway.iam.v1alpha1.SetRulesResponse": {

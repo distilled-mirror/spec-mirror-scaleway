@@ -6704,9 +6704,9 @@
         ]
       }
     },
-    "/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam": {
+    "/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip": {
       "post": {
-        "operationId": "MoveIpamRegionalIP",
+        "operationId": "MoveRegionalIpamIP",
         "parameters": [
           {
             "in": "path",
@@ -6772,11 +6772,11 @@
         "x-codeSamples": [
           {
             "lang": "cURL",
-            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ipam_id\":\"string\"}' \\\n  \"https://api.scaleway.com/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam\""
+            "source": "curl -X POST \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ipam_id\":\"string\"}' \\\n  \"https://api.scaleway.com/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip\""
           },
           {
             "lang": "HTTPie",
-            "source": "http POST \"https://api.scaleway.com/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  ipam_id=\"string\""
+            "source": "http POST \"https://api.scaleway.com/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip\" \\\n  X-Auth-Token:$SCW_SECRET_KEY \\\n  ipam_id=\"string\""
           }
         ]
       }

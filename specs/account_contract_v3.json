@@ -163,6 +163,11 @@
           "contract": {
             "description": "The contract signed.",
             "$ref": "#/components/schemas/scaleway.account.v3.Contract"
+          },
+          "srn": {
+            "type": "string",
+            "description": "The SRN of the contract signature.",
+            "pattern": "^srn://account\\.[^/]+/contract-signatures/[^/]+$"
           }
         },
         "x-properties-order": [
@@ -171,7 +176,8 @@
           "created_at",
           "signed_at",
           "expires_at",
-          "contract"
+          "contract",
+          "srn"
         ]
       },
       "scaleway.account.v3.ListContractSignaturesRequest.OrderBy": {

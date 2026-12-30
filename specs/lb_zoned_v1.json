@@ -1193,6 +1193,21 @@
               "type": "string"
             }
           },
+          "ipam_ip_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID of the IPAM IP address associated with the flexible IP. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d"
+          },
+          "ipam_ip_srn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The SRN of the IPAM IP address associated with the flexible IP."
+          },
           "region": {
             "type": "string",
             "description": "The region the IP address is in.",
@@ -1216,6 +1231,8 @@
           "lb_id",
           "reverse",
           "tags",
+          "ipam_ip_id",
+          "ipam_ip_srn",
           "region",
           "zone",
           "srn"
@@ -1232,11 +1249,16 @@
           "ip_address": {
             "type": "string",
             "description": "Actual IP address."
+          },
+          "ip_srn": {
+            "type": "string",
+            "description": "The SRN of the IPAM IP."
           }
         },
         "x-properties-order": [
           "id",
-          "ip_address"
+          "ip_address",
+          "ip_srn"
         ]
       },
       "scaleway.lb.v1.Lb": {
@@ -1896,6 +1918,10 @@
             "type": "string",
             "description": "Private Network ID."
           },
+          "private_network_srn": {
+            "type": "string",
+            "description": "The SRN of the Private Network."
+          },
           "status": {
             "description": "Status of Private Network connection.",
             "$ref": "#/components/schemas/scaleway.lb.v1.PrivateNetwork.Status"
@@ -1925,6 +1951,7 @@
           "static_config",
           "dhcp_config",
           "private_network_id",
+          "private_network_srn",
           "status",
           "created_at",
           "updated_at"

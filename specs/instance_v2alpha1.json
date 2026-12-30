@@ -1836,6 +1836,10 @@
           "maintenance_info": {
             "description": "Maintenance information of this server, only available when there is a planned maintenance on this server.",
             "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.MaintenanceInfo"
+          },
+          "cdrom_option": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
           }
         },
         "x-properties-order": [
@@ -1861,7 +1865,8 @@
           "public_network_interface",
           "zone",
           "runtime_info",
-          "maintenance_info"
+          "maintenance_info",
+          "cdrom_option"
         ]
       },
       "scaleway.instance.v2alpha1.Server.Architecture": {
@@ -1879,6 +1884,23 @@
           }
         },
         "default": "unknown_architecture"
+      },
+      "scaleway.instance.v2alpha1.Server.CDROMOption": {
+        "type": "string",
+        "enum": [
+          "unknown_cdrom_option",
+          "default",
+          "enabled",
+          "disabled"
+        ],
+        "x-enum-descriptions": {
+          "values": {
+            "default": "The CD-ROM device will be attached to this server if it has no public IP at boot time or it is a Windows Instance",
+            "enabled": "The CD-ROM device will be always attached to this server",
+            "disabled": "The CD-ROM device will never be attached to this server"
+          }
+        },
+        "default": "unknown_cdrom_option"
       },
       "scaleway.instance.v2alpha1.Server.Filesystem": {
         "type": "object",
@@ -2575,6 +2597,10 @@
             ],
             "description": "IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use."
           },
+          "cdrom_option": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
+          },
           "zone": {
             "type": "string",
             "description": "Zone in which the template is located."
@@ -2598,6 +2624,7 @@
           "created_at",
           "updated_at",
           "windows_rdp_ssh_key_id",
+          "cdrom_option",
           "zone"
         ]
       },
@@ -5523,6 +5550,10 @@
                   "public_network_interface": {
                     "description": "Public network interface configuration.",
                     "$ref": "#/components/schemas/scaleway.instance.v2alpha1.CreateServerRequest.PublicNetworkInterface"
+                  },
+                  "cdrom_option": {
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
                   }
                 },
                 "x-properties-order": [
@@ -5534,7 +5565,8 @@
                   "dedicated_pool_id",
                   "volumes",
                   "windows_rdp_ssh_key_id",
-                  "public_network_interface"
+                  "public_network_interface",
+                  "cdrom_option"
                 ]
               }
             }
@@ -5753,6 +5785,10 @@
                   "public_network_interface": {
                     "description": "New public network interface configuration.",
                     "$ref": "#/components/schemas/scaleway.instance.v2alpha1.UpdateServerRequest.PublicNetworkInterface"
+                  },
+                  "cdrom_option": {
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
                   }
                 },
                 "x-properties-order": [
@@ -5765,7 +5801,8 @@
                   "boot_volume_id",
                   "windows_rdp_ssh_key_id",
                   "protected",
-                  "public_network_interface"
+                  "public_network_interface",
+                  "cdrom_option"
                 ]
               }
             }
@@ -8054,6 +8091,10 @@
                       "null"
                     ],
                     "description": "IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use."
+                  },
+                  "cdrom_option": {
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
                   }
                 },
                 "x-properties-order": [
@@ -8069,7 +8110,8 @@
                   "filesystem_ids",
                   "public_ip_v4_count",
                   "public_ip_v6_count",
-                  "windows_rdp_ssh_key_id"
+                  "windows_rdp_ssh_key_id",
+                  "cdrom_option"
                 ]
               }
             }
@@ -8301,6 +8343,10 @@
                       "null"
                     ],
                     "description": "New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use."
+                  },
+                  "cdrom_option": {
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
                   }
                 },
                 "x-properties-order": [
@@ -8315,7 +8361,8 @@
                   "filesystem_ids",
                   "public_ip_v4_count",
                   "public_ip_v6_count",
-                  "windows_rdp_ssh_key_id"
+                  "windows_rdp_ssh_key_id",
+                  "cdrom_option"
                 ]
               }
             }

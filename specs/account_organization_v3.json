@@ -735,7 +735,8 @@
           "validate_phone",
           "e_invoicing_info_missing",
           "e_invoicing_info_invalid",
-          "compliance_issue"
+          "compliance_issue",
+          "compliance_concerns"
         ],
         "x-enum-descriptions": {
           "values": {
@@ -766,7 +767,8 @@
             "validate_phone": "Validate phone number",
             "e_invoicing_info_missing": "E-invoicing information missing",
             "e_invoicing_info_invalid": "E-invoicing information invalid",
-            "compliance_issue": "Compliance issue"
+            "compliance_issue": "Compliance issue",
+            "compliance_concerns": "Compliance concerns"
           }
         },
         "default": "unknown_reason"

@@ -1061,6 +1061,7 @@
             "scaleway": []
           }
         ],
+        "deprecated": true,
         "x-codeSamples": [
           {
             "lang": "cURL",

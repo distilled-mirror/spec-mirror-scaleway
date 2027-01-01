@@ -955,7 +955,7 @@
           "srn": {
             "type": "string",
             "description": "The SRN of the VPN gateway.",
-            "pattern": "^srn://s2s-vpn\\.[^/]+/zones/[^/]+/vpn-gateways/[^/]+$"
+            "pattern": "^srn://s2s-vpn\\.[^/]+/regions/[^/]+/vpn-gateways/[^/]+$"
           },
           "project_id": {
             "type": "string",

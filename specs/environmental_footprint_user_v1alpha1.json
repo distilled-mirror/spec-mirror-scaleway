@@ -140,7 +140,8 @@
           "generative_apis",
           "serverless_functions",
           "serverless_containers",
-          "serverless_jobs"
+          "serverless_jobs",
+          "file_storage"
         ],
         "x-enum-descriptions": {
           "values": {
@@ -160,7 +161,8 @@
             "generative_apis": "The Generative API's product category.",
             "serverless_functions": "The Serverless Functions product category.",
             "serverless_containers": "The Serverless Containers product category.",
-            "serverless_jobs": "The Serverless Jobs product category."
+            "serverless_jobs": "The Serverless Jobs product category.",
+            "file_storage": "The File Storage product category."
           }
         },
         "default": "unknown_product_category"
